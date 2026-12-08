@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: CHURN_DB
+    schema: RAW
+    tables:
+      - name: telco_raw
+        description: "Raw Telco customer churn data from IBM dataset (7,043 rows)"

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_telco__customers
+    description: "One row per customer with demographic attributes"
+    columns:
+      - name: customer_id
+        description: "Primary key — unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['Male', 'Female']
+      - name: is_senior
+        tests:
+          - not_null
+      - name: has_partner
+        tests:
+          - not_null
+      - name: has_dependents
+        tests:
+          - not_null
+
+  - name: stg_telco__subscriptions
+    description: "Contract and billing preferences per customer"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_telco__customers')
+              field: customer_id
+      - name: contract_type
+        tests:
+          - accepted_values:
+              values: ['Month-to-month', 'One year', 'Two year']
+      - name: tenure_months
+        tests:
+          - not_null
+
+  - name: stg_telco__billing
+    description: "Monthly and lifetime billing per customer"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: monthly_charges
+        tests:
+          - not_null
+      - name: total_charges
+        tests:
+          - not_null
+
+  - name: stg_telco__churn
+    description: "Churn flag per customer"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: has_churned
+        tests:
+          - not_null
