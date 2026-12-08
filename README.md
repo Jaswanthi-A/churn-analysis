@@ -61,6 +61,23 @@ and ML predictions:
 - **Who Is Churning?** — demographic and contract characteristics  
 - **Why Are They Churning?** — service add-on impact, charges, tenure trends, SHAP feature importance
 - **Who's at Risk Now?** — heat-mapped action list of 1,444 critical-risk customers
+
+## 🛠️ Analytics Engineer Extension (In Progress)
+
+Extending this project with Analytics Engineering practices and the modern data stack.
+
+| Folder | Purpose |
+|---|---|
+| `dbt_project/models/staging/` | Clean, typed staging models with 1:1 mapping to source tables |
+| `dbt_project/models/intermediate/` | Reusable business logic (tenure buckets, risk factors) |
+| `dbt_project/models/marts/` | Analytical marts that power the dashboard |
+| `dbt_project/tests/` | Data quality tests (uniqueness, referential integrity, custom reconciliation) |
+| `dbt_project/snapshots/` | Slowly changing dimensions for contract/plan changes |
+| `.github/workflows/` | CI pipeline running dbt build + SQLFluff lint on every PR |
+
+**Added stack:** dbt Core (`dbt-snowflake`, `dbt-databricks`), Snowflake, Databricks, Delta Lake, SQLFluff, GitHub Actions
+
+**Status:** Phase 1 (project scaffolding) complete. Phase 2 (dbt + Snowflake setup) next.
 ## Dashboard Pages
 
 ### Page 1: Executive Summary

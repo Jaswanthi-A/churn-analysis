@@ -20,3 +20,17 @@ Thumbs.db
 
 # Jupyter
 *.ipynb_checkpoints
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# dbt profiles (contain credentials — never commit)
+.dbt/
+profiles.yml
+
+# Credential files
+*.snowflake-token
+*.databricks-token
