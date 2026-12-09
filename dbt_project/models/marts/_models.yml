@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: customer_360
+    description: "Unified customer view — one row per customer with all attributes, tenure, risk tier, and revenue impact. Powers the Power BI dashboard."
+    columns:
+      - name: customer_id
+        description: "Primary key — unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: risk_tier
+        description: "Categorical risk tier derived from risk_score"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['1: Critical', '2: High', '3: Medium', '4: Low']
+      - name: has_churned
+        tests:
+          - not_null
+      - name: annual_revenue_lost
+        description: "Yearly revenue lost to churn (0 for retained customers, monthly_charges * 12 for churned)"
+        tests:
+          - not_null
+
+  - name: segment_summary
+    description: "Pareto analysis — customers grouped by contract type and revenue segment, showing where churn revenue concentrates"
+    columns:
+      - name: contract_type
+        tests:
+          - not_null
+      - name: revenue_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['High-Revenue', 'Standard-Revenue']
+      - name: customer_count
+        tests:
+          - not_null

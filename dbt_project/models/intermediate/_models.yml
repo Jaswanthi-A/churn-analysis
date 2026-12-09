@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_customer_tenure_buckets
+    description: "Assigns each customer to a tenure cohort for lifecycle analysis"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: tenure_bucket
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['01: 0-6 months', '02: 7-12 months', '03: 13-24 months', '04: 25-48 months', '05: 49+ months']
+
+  - name: int_customer_risk_factors
+    description: "5-factor churn risk score per customer (0-100 scale), derived from contract type, tenure, charges, and payment method"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: risk_score
+        tests:
+          - not_null
