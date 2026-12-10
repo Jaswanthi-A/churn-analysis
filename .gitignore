@@ -34,3 +34,8 @@ dbt_project/.user.yml
 # Credential files
 *.snowflake-token
 *.databricks-token
+
+# dbt session logs
+logs/
+dbt_project/logs/
+*.log
