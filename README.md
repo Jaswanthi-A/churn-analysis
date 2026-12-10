@@ -79,7 +79,7 @@ Extending this project with Analytics Engineering practices and the modern data 
 
 **Added stack:** dbt Core (`dbt-snowflake`, `dbt-databricks`), Snowflake, Databricks, Delta Lake, SQLFluff, GitHub Actions
 
-**Status:** Phase 7 complete — dbt pipeline runs automatically on every push via GitHub Actions. Phase 8 (switch Power BI dashboard to Snowflake marts) next.
+**Status:** Phase 7 complete. dbt pipeline on Snowflake produces the same `customer_360` mart that Power BI currently reads from PostgreSQL. Full source swap deferred to a future expansion. Phase 9 (resume + LinkedIn launch) next.
 ## Dashboard Pages
 
 ### Page 1: Executive Summary
