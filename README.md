@@ -79,7 +79,14 @@ Extending this project with Analytics Engineering practices and the modern data 
 
 **Added stack:** dbt Core (`dbt-snowflake`, `dbt-databricks`), Snowflake, Databricks, Delta Lake, SQLFluff, GitHub Actions
 
-**Status:** Phase 7 complete. dbt pipeline on Snowflake produces the same `customer_360` mart that Power BI currently reads from PostgreSQL. Full source swap deferred to a future expansion. Phase 9 (resume + LinkedIn launch) next.
+**Status:** Phase 8 complete — dashboard now wired to both PostgreSQL and the Snowflake dbt pipeline, demonstrating multi-source BI capability. Phase 9 (resume + LinkedIn launch) next.
+### Dashboard Data Sources
+
+The Power BI dashboard is connected to two data sources:
+1. **PostgreSQL** (original, primary) — `customer_360` view powering all visuals
+2. **Snowflake** (dbt pipeline output) — `CHURN_DB.PUBLIC_MARTS.CUSTOMER_360` table produced by the dbt staging → intermediate → mart pipeline
+
+Both sources produce identical `customer_360` data. The PostgreSQL version drives current visuals; the Snowflake connection demonstrates end-to-end data lineage through the dbt pipeline (visible in Power BI's data model). A future enhancement would unify on Snowflake exclusively.
 ## Dashboard Pages
 
 ### Page 1: Executive Summary
