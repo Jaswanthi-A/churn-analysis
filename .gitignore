@@ -29,7 +29,7 @@ dbt_project/.user.yml
 
 # dbt profiles (contain credentials — never commit)
 .dbt/
-profiles.yml
+.dbt/profiles.yml
 
 # Credential files
 *.snowflake-token
