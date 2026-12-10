@@ -1,5 +1,7 @@
 # Customer Churn Analysis
 
+[![dbt CI](https://github.com/Jaswanthi-A/churn-analysis/actions/workflows/dbt_ci.yml/badge.svg)](https://github.com/Jaswanthi-A/churn-analysis/actions/workflows/dbt_ci.yml)
+
 End-to-end analysis of subscription customer churn using SQL, Python, and Power BI. 
 This project identifies the key drivers of customer attrition, builds a predictive model 
 to flag at-risk customers, and quantifies the projected revenue impact of retention 
@@ -77,7 +79,7 @@ Extending this project with Analytics Engineering practices and the modern data 
 
 **Added stack:** dbt Core (`dbt-snowflake`, `dbt-databricks`), Snowflake, Databricks, Delta Lake, SQLFluff, GitHub Actions
 
-**Status:** Phase 1 (project scaffolding) complete. Phase 2 (dbt + Snowflake setup) next.
+**Status:** Phase 7 complete — dbt pipeline runs automatically on every push via GitHub Actions. Phase 8 (switch Power BI dashboard to Snowflake marts) next.
 ## Dashboard Pages
 
 ### Page 1: Executive Summary
